@@ -1,0 +1,12 @@
+# private source files — not deployed
+assets/photos/_source/
+assets/photos/_sheets/
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# local tools
+_*.py
+_review/

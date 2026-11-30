@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prasanthini — My Favourite Story, My Forever Goddess</title>
+<meta name="description" content="A Story Called Us — a cinematic birthday love story, made for Prasanthini's 21st birthday.">
+<meta name="theme-color" content="#0a0d16">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prasanthini — My Favourite Story">
+<meta property="og:description" content="One beautiful girl. Two hearts. Countless memories. One story that I never want to end.">
+<meta property="og:image" content="assets/photos/final.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' fill='%23d8b26a' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Marcellus&family=Great+Vibes&family=Dancing+Script:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ░░ atmosphere ░░ -->
+<div class="sky" aria-hidden="true"><canvas id="stars"></canvas></div>
+<div class="petals" id="petals" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ░░ the door · private until her birthday ░░ -->
+<div class="lock" id="lock" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock__halo" aria-hidden="true"></div>
+  <div class="lock__card" id="lockCard">
+    <div class="lock__seal" aria-hidden="true"><span>P</span></div>
+    <p class="lock__eyebrow" id="lockEyebrow">Private · until the third of December</p>
+    <h2 class="lock__title" id="lockTitle">A story called us</h2>
+    <p class="lock__sub" id="lockSub"></p>
+
+    <form class="lock__form" id="lockForm" autocomplete="off" novalidate>
+      <label class="sr-only" for="lockInput">Password</label>
+      <input class="lock__input" id="lockInput" type="password" autocomplete="off"
+             spellcheck="false" autocapitalize="none" autocorrect="off" inputmode="text"
+             enterkeyhint="go" placeholder="the word" aria-describedby="lockMsg">
+      <button class="lock__btn" type="submit" aria-label="Unlock">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M12 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+
+    <p class="lock__msg" id="lockMsg" role="status" aria-live="polite"></p>
+    <p class="lock__hint" id="lockHint" hidden></p>
+    <p class="lock__setup" id="lockSetup" hidden></p>
+  </div>
+</div>
+
+<!-- ░░ scene 01 · the opening ░░ -->
+<div class="intro" id="intro">
+  <div class="intro__halo" aria-hidden="true"></div>
+  <div class="intro__inner">
+    <div class="intro__lines" id="introLines"></div>
+    <div class="intro__reveal">
+      <p class="intro__kicker">HER NAME IS</p>
+      <h1 class="intro__name" id="introName">PRASANTHINI</h1>
+      <p class="intro__identity" id="introIdentity">A STORY CALLED US</p>
+      <p class="intro__sub" id="introSub"></p>
+      <button class="btn btn--gold intro__btn" id="openBtn">
+        <span>OPEN YOUR BIRTHDAY SURPRISE</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-9.5-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.5 12c-2 4.3-9.5 9-9.5 9z"/></svg>
+      </button>
+      <p class="intro__hint">Best experienced with sound on · headphones, if you can</p>
+    </div>
+  </div>
+</div>
+
+<!-- ░░ scene navigation ░░ -->
+<nav class="rail" id="rail" aria-label="Story scenes"></nav>
+
+<!-- ░░ the story ░░ -->
+<main class="story" id="story" aria-hidden="true">
+
+  <!-- 02 · the beginning -->
+  <section class="scene scene--begin" id="begin" data-scene data-label="Day one">
+    <div class="scene__inner">
+      <p class="eyebrow eyebrow--num" data-num="02"><span>The day my favourite story began</span></p>
+      <h2 class="h2" data-reveal>The Day My Favourite Story Began</h2>
+      <p class="datestamp" data-reveal>MAY 07, 2024</p>
+
+      <div class="begin__grid">
+        <div class="begin__text" id="beginText"></div>
+        <div class="begin__clock" data-reveal>
+          <p class="mini-cap">our story, still being written</p>
+          <div class="clock clock--inline" id="beginClock"></div>
+        </div>
+      </div>
+
+      <ol class="timeline" id="timeline"></ol>
+
+      <p class="begin__duration script" data-reveal id="beginDuration">2 YEARS, 6 MONTHS AND 26 DAYS OF US.</p>
+    </div>
+  </section>
+
+  <!-- 03 · her -->
+  <section class="scene scene--her" id="her" data-scene data-label="Her">
+    <div class="scene__inner">
+      <p class="eyebrow eyebrow--num" data-num="03"><span>The most beautiful girl in my world</span></p>
+      <h2 class="h2" data-reveal>My Beautiful <em>Prasanthini</em></h2>
+      <div class="portraits" id="portraits"></div>
+      <p class="her__closing script" data-reveal id="herClosing"></p>
+    </div>
+  </section>
+
+  <!-- 04 · memories -->
+  <section class="scene scene--gallery" id="memories" data-scene data-label="Memories">
+    <div class="scene__inner scene__inner--wide">
+      <p class="eyebrow eyebrow--num" data-num="04"><span>Our little world of memories</span></p>
+      <h2 class="h2" data-reveal>Every Photograph<br><em>Is a Feeling</em></h2>
+      <p class="lede" data-reveal id="galleryIntro"></p>
+
+      <div class="strip-wrap" data-reveal>
+        <button class="strip__nav strip__nav--prev" id="stripPrev" aria-label="Previous photographs">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="strip" id="strip" tabindex="0" aria-label="Photo memories, scroll horizontally"></div>
+        <button class="strip__nav strip__nav--next" id="stripNext" aria-label="More photographs">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <p class="quote" data-reveal id="galleryQuote"></p>
+      <p class="small-note" data-reveal id="galleryFinale"></p>
+    </div>
+  </section>
+
+  <!-- 05 · reasons -->
+  <section class="scene scene--reasons" id="reasons" data-scene data-label="21 reasons">
+    <div class="scene__inner scene__inner--wide">
+      <p class="eyebrow eyebrow--num" data-num="05"><span>One for every year of you</span></p>
+      <h2 class="h2" data-reveal>21 Reasons<br><em>Why I Love You</em></h2>
+      <p class="lede" data-reveal id="reasonsIntro"></p>
+
+      <div class="reasons" id="reasonsGrid"></div>
+
+      <div class="reasons__foot" data-reveal>
+        <button class="link-btn" id="revealAll">Turn them all at once</button>
+      </div>
+      <p class="outro script" data-reveal id="reasonsOutro"></p>
+    </div>
+  </section>
+
+  <!-- 06 · the letter -->
+  <section class="scene scene--letter" id="letter" data-scene data-label="The letter">
+    <div class="candles-glow" aria-hidden="true"></div>
+    <div class="scene__inner scene__inner--narrow">
+      <p class="eyebrow eyebrow--num" data-num="06"><span>A letter from my heart</span></p>
+      <h2 class="h2" data-reveal>If I Could Tell You<br><em>One Thing...</em></h2>
+
+      <article class="letter" id="letterCard" data-reveal>
+        <span class="letter__seal" aria-hidden="true">P</span>
+        <p class="letter__salutation" id="letterSalutation"></p>
+        <div class="letter__body" id="letterBody" aria-live="polite"></div>
+        <p class="letter__closing" id="letterClosing"></p>
+        <div class="letter__sign">
+          <span class="letter__forever" id="letterSign"></span>
+          <span class="letter__signed" id="letterSigned"></span>
+        </div>
+        <div class="letter__actions">
+          <button class="link-btn" id="letterSkip">Show the whole letter</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 07 · birthday -->
+  <section class="scene scene--cake" id="birthday" data-scene data-label="Chapter 21">
+    <div class="scene__inner">
+      <p class="eyebrow eyebrow--num" data-num="07"><span>Her beautiful new beginning</span></p>
+      <h2 class="h2" data-reveal>Chapter <em>21</em></h2>
+      <p class="lede" data-reveal id="cakeSub"></p>
+
+      <div class="cake-stage" data-reveal>
+        <div class="cake" id="cake">
+          <div class="cake__halo" aria-hidden="true"></div>
+          <div class="tier tier--top">
+            <div class="candles" data-candles="top" aria-hidden="true"></div>
+            <div class="tier__drip"></div>
+          </div>
+          <div class="tier tier--mid">
+            <div class="tier__drip"></div>
+          </div>
+          <div class="tier tier--bottom">
+            <div class="tier__drip"></div>
+          </div>
+          <div class="cake__plate" aria-hidden="true"></div>
+          <div class="cake__shadow" aria-hidden="true"></div>
+        </div>
+        <div class="wish-count" id="wishCountdown" aria-hidden="true"></div>
+      </div>
+
+      <button class="btn btn--gold" id="wishBtn" data-reveal>MAKE YOUR WISH, PRASANTHINI</button>
+
+      <div class="cake-msg" id="cakeMsg" aria-live="polite">
+        <p class="cake-msg__big" id="cakeBig"></p>
+        <p class="cake-msg__small" id="cakeSmall"></p>
+        <button class="link-btn" id="relight">Light the candles again</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 · the gift -->
+  <section class="scene scene--gift" id="gift" data-scene data-label="Your surprise">
+    <div class="scene__inner scene__inner--narrow">
+      <p class="eyebrow eyebrow--num" data-num="08"><span>Open your little surprise</span></p>
+      <h2 class="h2" data-reveal>One Little Thing<br><em>I Want You To Know...</em></h2>
+
+      <div class="gift-stage" data-reveal>
+        <button class="giftbox" id="giftBox" aria-expanded="false" aria-controls="giftNote">
+          <span class="giftbox__lid"><span class="giftbox__bow" aria-hidden="true"></span></span>
+          <span class="giftbox__body">
+            <span class="giftbox__ribbon giftbox__ribbon--v" aria-hidden="true"></span>
+            <span class="giftbox__ribbon giftbox__ribbon--h" aria-hidden="true"></span>
+            <span class="giftbox__shine" aria-hidden="true"></span>
+          </span>
+          <span class="giftbox__spark" aria-hidden="true"></span>
+        </button>
+        <p class="gift__hint" id="giftHint">Tap the box</p>
+
+        <div class="gift-note" id="giftNote">
+          <p class="gift-note__title script">From me, to you.</p>
+          <div class="gift-note__body" id="giftMsg"></div>
+          <p class="gift-note__sign script">— Your Boy ❤</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 · wishes -->
+  <section class="scene scene--wishes" id="wishes" data-scene data-label="Wishes">
+    <div class="scene__inner scene__inner--wide">
+      <p class="eyebrow eyebrow--num" data-num="09"><span>Little wishes for my girl</span></p>
+      <h2 class="h2" data-reveal>A Few Things<br><em>I Wish For You</em></h2>
+      <p class="lede" data-reveal id="wishesIntro"></p>
+
+      <div class="balloons" id="balloons"></div>
+
+      <div class="wish-card" id="wishCard" aria-live="polite">
+        <p class="wish-card__label" id="wishLabel">Six balloons</p>
+        <p class="wish-card__text" id="wishText">Pick one. Then pick another.</p>
+      </div>
+      <p class="wishes__resolved script" id="wishesResolved" hidden></p>
+    </div>
+  </section>
+
+  <!-- 10 · voice -->
+  <section class="scene scene--voice" id="voice" data-scene data-label="My voice">
+    <div class="scene__inner scene__inner--narrow">
+      <p class="eyebrow eyebrow--num" data-num="10"><span>My voice, just for you</span></p>
+      <h2 class="h2" data-reveal>If My Words<br><em>Could Hug You...</em></h2>
+      <p class="lede" data-reveal id="voiceLine"></p>
+
+      <div class="player" id="voicePlayer" data-reveal>
+        <button class="player__play" id="voicePlay" aria-label="Play voice message">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/></svg>
+        </button>
+        <div class="player__main">
+          <div class="player__wave" id="voiceWave" aria-hidden="true"></div>
+          <div class="player__time"><span id="voiceTime">0:00</span><span id="voiceDur">0:00</span></div>
+        </div>
+      </div>
+
+      <div class="voice__empty" id="voiceEmpty">
+        <p class="voice__empty-title" id="voiceEmptyTitle"></p>
+        <p class="voice__empty-note" id="voiceEmptyNote"></p>
+        <button class="link-btn" id="voicePickBtn">Preview a recording from this device</button>
+        <input type="file" id="voiceFile" accept="audio/*" hidden>
+      </div>
+
+      <p class="voice__foot" data-reveal id="voiceFoot"></p>
+    </div>
+  </section>
+
+  <!-- 11 · time -->
+  <section class="scene scene--time" id="time" data-scene data-label="Our time">
+    <div class="scene__inner scene__inner--wide">
+      <p class="eyebrow eyebrow--num" data-num="11"><span>Counting our beautiful moments</span></p>
+      <h2 class="h2" data-reveal>Time, While<br><em>I'm With You</em></h2>
+
+      <div class="counters">
+        <div class="count-card" data-reveal>
+          <p class="count-card__cap" id="bdayCap"></p>
+          <div class="count-row" id="bdayRow"></div>
+          <p class="count-card__note" id="bdayNote"></p>
+        </div>
+        <div class="count-card" data-reveal>
+          <p class="count-card__cap" id="relCap"></p>
+          <div class="count-row count-row--rel" id="relRow"></div>
+          <p class="count-card__note" id="relNote"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11b · the film -->
+  <section class="scene scene--film" id="film" data-scene data-label="Our film">
+    <div class="scene__inner scene__inner--wide">
+      <div class="film">
+        <div class="film__text">
+          <p class="eyebrow eyebrow--num" data-num="11b"><span id="filmKicker">Something that moves</span></p>
+          <h2 class="h2" data-reveal><span id="filmTitleLead">Our Little</span> <em id="filmTitleScript">Film</em></h2>
+          <p class="lede" id="filmLede" data-reveal></p>
+        </div>
+
+        <div class="screening" data-reveal>
+        <span class="screening__glow" aria-hidden="true"></span>
+        <div class="screening__frame" id="filmFrame">
+          <img class="screening__poster" id="filmPoster" alt="" loading="lazy" decoding="async">
+          <button class="screening__play" id="filmPlay" type="button" aria-label="Play our film">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.2v13.6L19 12z"/></svg>
+            <span id="filmPlayLabel">Watch our film</span>
+          </button>
+          <video class="screening__video" id="filmVideo" playsinline preload="none" controls hidden></video>
+        </div>
+          <p class="screening__cap">
+            <span id="filmCaption"></span>
+            <span class="screening__time" id="filmTime"></span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- final -->
+  <section class="scene scene--finale" id="finale" data-scene data-label="Forever">
+    <div class="finale__photo" aria-hidden="true"><img id="finalePhoto" alt="" loading="lazy" decoding="async"></div>
+    <div class="scene__inner scene__inner--narrow">
+      <p class="eyebrow" data-reveal>Final scene</p>
+      <p class="finale__line" data-reveal id="finalLine1"></p>
+      <p class="finale__big" data-reveal id="finalLine2"></p>
+      <div class="finale__rule" aria-hidden="true"><span></span></div>
+      <p class="finale__bday script" data-reveal id="finalBday"></p>
+      <p class="finale__forever" data-reveal id="finalForever"></p>
+      <p class="finale__closing" data-reveal id="finalClosing"></p>
+      <p class="finale__sign script" data-reveal id="finalSignoff"></p>
+      <button class="btn btn--ghost" id="replay" data-reveal>REPLAY OUR STORY</button>
+
+      <footer class="footer">
+        <p class="footer__name">A Story Called Us</p>
+        <p class="footer__tagline" id="footerTagline"></p>
+        <p class="footer__credits" id="footerCredits"></p>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<!-- ░░ music dock ░░ -->
+<div class="dock" id="dock">
+  <button class="dock__btn" id="musicBtn" aria-pressed="false" aria-label="Play our music">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="dock__label" id="musicLabel">Our story, in music</span>
+  </button>
+  <audio id="music" loop preload="none"></audio>
+</div>
+
+<!-- ░░ lightbox ░░ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph" hidden>
+  <button class="lightbox__close" id="lbClose" aria-label="Close">×</button>
+  <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Previous photograph">‹</button>
+  <figure class="lightbox__fig">
+    <img id="lbImg" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Next photograph">›</button>
+</div>
+
+<canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="noscript">
+    <p>This little world needs JavaScript to tell its story.</p>
+    <p>Please open it in a browser with JavaScript enabled — and turn the sound on.</p>
+  </div>
+</noscript>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
